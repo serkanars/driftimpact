@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: model_drift
+Version: 1.0.0
+Summary: A comprehensive library for data and concept drift detection
+Author: Model Performance Team
+Requires-Python: >=3.7
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: matplotlib
+Requires-Dist: seaborn
+Requires-Dist: tabulate
+Requires-Dist: scikit-learn
+Dynamic: author
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
