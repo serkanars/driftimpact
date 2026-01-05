@@ -56,11 +56,22 @@ if __name__ == "__main__":
         time_col='date'
     )
     
-    # Create HTML Dashboard
+    # --- AI ADVISOR ---
+    print("\n--- AI Advisor Recommendation ---")
+    try:
+        # We try to get advice. If Ollama is not running, it will return an error message
+        ai_advice = analyzer.get_ai_advice(results, language='tr', model='qwen2.5')
+        print(f"🤖 AI Advice received (first 100 chars): {ai_advice[:100]}...")
+    except Exception as e:
+        print(f"⚠️ Could not get AI Advice: {e}")
+        ai_advice = None
+
+    # Create HTML Dashboard with AI Advice
     html_path = analyzer.generate_html_report(
         results, 
         save_dir='./reports',
-        report_name='drift_report.html'
+        report_name='drift_report.html',
+        ai_advice=ai_advice
     )
     
     # --- PERFORMANCE IMPACT ANALYSIS ---
